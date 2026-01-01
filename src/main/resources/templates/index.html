@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .card {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Product List</h1>
+
+<div th:if="${#lists.isEmpty(products)}">
+    <p>No products found</p>
+</div>
+
+<div th:each="p : ${products}" class="card">
+    <img th:src="${p.fullImagesUrl}" alt="">
+    <div>
+        <h3 th:text="${p.name}"></h3>
+        <p>Price: <span th:text="${p.price}"></span></p>
+        <p>Qty: <span th:text="${p.qty}"></span></p>
+    </div>
+</div>
+
+</body>
+</html>
